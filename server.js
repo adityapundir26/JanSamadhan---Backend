@@ -8,8 +8,11 @@ const app = express();
 connectDB();
 app.set('trust proxy', 1);
 
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-  .split(',').map((origin) => origin.trim()).filter(Boolean);
+const allowedOrigins = [...new Set([
+  'http://localhost:5173',
+  'https://jan-samadhan-frontend.vercel.app',
+  ...(process.env.CLIENT_URL || '').split(',').map((origin) => origin.trim()),
+].filter(Boolean))];
 app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
